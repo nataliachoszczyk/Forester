@@ -10,6 +10,7 @@ import pandas as pd
 from app.modules.reporting.chart_generators import ChartGenerator
 from app.modules.reporting.pdf_builder import PDFBuilder
 from app.modules.reporting.report_translations import get_text
+from app.core.resource_path_config import resource_path
 
 
 class ReportGenerator:
@@ -27,11 +28,18 @@ class ReportGenerator:
         os.makedirs(self.output_folder, exist_ok=True)
 
     def _register_fonts(self):
-        font_dir = os.path.join(os.path.dirname(__file__), "..", "..", "resources")
-        pdfmetrics.registerFont(TTFont("Arial", os.path.join(font_dir, "ARIAL.TTF")))
-        pdfmetrics.registerFont(TTFont("Arial-Bold", os.path.join(font_dir, "ARIALBD.TTF")))
-        pdfmetrics.registerFont(TTFont("Arial-Italic", os.path.join(font_dir, "ARIALI.TTF")))
-        pdfmetrics.registerFont(TTFont("Arial-BoldItalic", os.path.join(font_dir, "ARIALBI.TTF")))
+        pdfmetrics.registerFont(
+            TTFont("Arial", str(resource_path("app/resources/ARIAL.TTF")))
+        )
+        pdfmetrics.registerFont(
+            TTFont("Arial-Bold", str(resource_path("app/resources/ARIALBD.TTF")))
+        )
+        pdfmetrics.registerFont(
+            TTFont("Arial-Italic", str(resource_path("app/resources/ARIALI.TTF")))
+        )
+        pdfmetrics.registerFont(
+            TTFont("Arial-BoldItalic", str(resource_path("app/resources/ARIALBI.TTF")))
+        )
 
     def create_full_report(self, trees_count: int, area: float, tree_density: float,
                            image_paths_all: dict[str, str], image_paths_selected: dict[str, str],

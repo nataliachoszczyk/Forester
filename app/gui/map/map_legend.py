@@ -40,7 +40,7 @@ class NDVILegend(QWidget):
         painter.drawRect(0, 0, width - 1, bar_height - 1)
         
         painter.setPen(QPen(QColor(255, 255, 255)))
-        font = QFont("Segoe UI", 12, QFont.Bold)
+        font = QFont("Segoe UI", 9, QFont.Bold)
         painter.setFont(font)
         
         painter.drawText(0, bar_height + 2, 30, height - bar_height, Qt.AlignLeft | Qt.AlignTop, "low")

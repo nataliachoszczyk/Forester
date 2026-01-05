@@ -5,6 +5,7 @@ from PySide6.QtWidgets import QWidget, QVBoxLayout, QPushButton, QMessageBox, QL
 from PySide6.QtGui import QPixmap, QFont, QCursor
 from PySide6.QtCore import Qt
 from app.gui.left_panel.left_panel_widgets import FileInfoWidget, StatusLabel
+from app.core.resource_path_config import resource_path
 
 TRANSLATIONS = {
     "PL": {
@@ -97,7 +98,7 @@ class LeftPanel(QWidget):
         logo_layout = QVBoxLayout(logo_container)
         logo_layout.setContentsMargins(40, 30, 40, 5)
 
-        logo_path = os.path.join("app", "resources", "logo.png")
+        logo_path = str(resource_path("app/resources/logo.png"))
         if os.path.exists(logo_path):
             lbl = QLabel()
             lbl.setPixmap(QPixmap(logo_path).scaledToWidth(120, Qt.SmoothTransformation))

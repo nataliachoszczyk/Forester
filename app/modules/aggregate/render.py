@@ -6,6 +6,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from app.modules.aggregate.tile import MergedCluster
 from app.modules.aggregate.metrics import calculate_mask_ndvi, ndvi_to_rgb
+from app.core.resource_path_config import resource_path
 
 def render_masks(
     rgb_image: np.ndarray,
@@ -25,8 +26,7 @@ def render_masks(
     else:
         clusters_with_idx = list(enumerate(merged_clusters))
 
-    font_path = Path(__file__).parent / ".." / ".." / "resources" / "ARIAL.TTF"
-    font_path = font_path.resolve()
+    font_path = str(resource_path("app/resources/ARIAL.TTF"))
     font_size = 20
     font = ImageFont.truetype(str(font_path), font_size)
 

@@ -24,8 +24,9 @@ hidden_imports = collect_submodules('rasterio') \
 
 # Collect data files
 datas = [
-    ('app/modules/model/model.pt', 'app/modules/model'),  # Model weights
-    ('app/resources', 'app/resources'),  # Resources (icons, etc.)
+    ('app/modules/model/model.pt', 'app/modules/model'),
+    ('app/modules/import_preprocess/pca_preprocessing_state.pkl', 'app/modules/import_preprocess'),
+    ('app/resources', 'app/resources'),
 ]
 
 a = Analysis(

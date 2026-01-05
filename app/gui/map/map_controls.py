@@ -4,6 +4,7 @@ from PySide6.QtWidgets import QWidget, QHBoxLayout, QPushButton, QLabel
 from PySide6.QtCore import QSize
 from PySide6.QtGui import QFont, QIcon
 from app.gui.map.map_legend import NDVILegend
+from app.core.resource_path_config import resource_path
 
 
 class MapControls(QWidget):
@@ -190,7 +191,7 @@ class MapControls(QWidget):
         button.setFixedSize(*size)
         
         try:
-            icon = QIcon(icon_path)
+            icon = QIcon(str(resource_path(icon_path)))
             if not icon.isNull():
                 button.setIcon(icon)
                 button.setIconSize(QSize(*icon_size))
