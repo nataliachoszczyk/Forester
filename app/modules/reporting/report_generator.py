@@ -10,7 +10,7 @@ import pandas as pd
 from app.modules.reporting.chart_generators import ChartGenerator
 from app.modules.reporting.pdf_builder import PDFBuilder
 from app.modules.reporting.report_translations import get_text
-from app.core.resource_path_config import resource_path
+from app.core.path_config import resource_path
 
 
 class ReportGenerator:

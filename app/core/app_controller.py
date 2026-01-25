@@ -337,7 +337,7 @@ class AppController:
                                                                       pixmap_ndvi_plain, pixmap_rgb_no_bg, 
                                                                       pixmap_ndvi_labeled, pixmap_ndvi_no_bg, language))
     
-    def _start_report_generation(self, pixmap_input, pixmap_labeled, pixmap_ndvi_plain, pixmap_rgb_no_bg, pixmap_ndvi_labeled, pixmap_ndvi_no_bg, language):
+    def _start_report_generation(self, language):
         outputs_all_dir = os.path.join(self.output_dir, "outputs_all")
         outputs_selected_dir = os.path.join(self.output_dir, "outputs_selected")
         

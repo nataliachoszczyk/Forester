@@ -4,7 +4,7 @@ from PySide6.QtWidgets import QWidget, QHBoxLayout, QPushButton, QLabel
 from PySide6.QtCore import QSize
 from PySide6.QtGui import QFont, QIcon
 from app.gui.map.map_legend import NDVILegend
-from app.core.resource_path_config import resource_path
+from app.core.path_config import resource_path
 
 
 class MapControls(QWidget):

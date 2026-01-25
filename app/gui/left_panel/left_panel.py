@@ -5,7 +5,7 @@ from PySide6.QtWidgets import QWidget, QVBoxLayout, QPushButton, QMessageBox, QL
 from PySide6.QtGui import QPixmap, QFont, QCursor
 from PySide6.QtCore import Qt
 from app.gui.left_panel.left_panel_widgets import FileInfoWidget, StatusLabel
-from app.core.resource_path_config import resource_path
+from app.core.path_config import resource_path
 
 TRANSLATIONS = {
     "PL": {

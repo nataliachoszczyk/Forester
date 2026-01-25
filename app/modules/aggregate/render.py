@@ -6,7 +6,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from app.modules.aggregate.tile import MergedCluster
 from app.modules.aggregate.metrics import calculate_mask_ndvi, ndvi_to_rgb
-from app.core.resource_path_config import resource_path
+from app.core.path_config import resource_path
 
 def render_masks(
     rgb_image: np.ndarray,
