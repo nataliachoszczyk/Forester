@@ -78,6 +78,7 @@ The model file is not included in the GitHub repository and must be added manual
 
 1. **Launch the application**  
 - Run `Forester.exe` (Windows) or `Forester.app` (macOS).
+![Application start](img/app_start.png)
 
 2. **Import data**  
 - Click **Import data** in the left panel.
@@ -91,6 +92,7 @@ The model file is not included in the GitHub repository and must be added manual
 4. **Run analysis**  
 - Click **Run analysis** to start tree detection and NDVI computation.
 - Processing time may vary depending on file size.
+![Application analysis](img/app_analysed.jpg)
 
 5. **View results**  
 - Detected trees are displayed on the map.
@@ -99,6 +101,7 @@ The model file is not included in the GitHub repository and must be added manual
   - Number of detected trees  
   - Tree density  
   - Per-tree statistics (ID, coordinates, crown area, average NDVI)
+![Application selected](img/app_selected_trees.jpg)
 
 6. **Export report**  
 - Click **Export report** to generate a PDF report and save all outputs.
