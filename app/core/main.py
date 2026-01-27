@@ -1,7 +1,9 @@
 """Application entry point."""
 
 import sys
-import ctypes
+import os
+import platform
+
 from PySide6.QtWidgets import QApplication
 from PySide6.QtGui import QIcon
 
@@ -12,11 +14,14 @@ from app.core.path_config import resource_path
 setup_project_logging()
 
 def main():
-
-    ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Forester.App")
+    if platform.system() == "Windows":
+        import ctypes
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Forester.App")
 
     app = QApplication(sys.argv)
-    app.setWindowIcon(QIcon(str(resource_path("app/resources/app_logo.ico"))))
+    
+    icon_path = "app/resources/app_logo.png"
+    app.setWindowIcon(QIcon(str(resource_path(icon_path))))
 
     window = MainWindow()
     window.show()

@@ -5,6 +5,7 @@ import time
 import os
 from PySide6.QtCore import Signal
 from app.core.workers.base_worker import BaseWorker
+from app.core.resource_path_config import resource_path
 from app.modules.import_preprocess.orthophotomap import Orthophotomap
 
 logger = logging.getLogger(__name__)
@@ -27,7 +28,7 @@ class DataLoadWorker(BaseWorker):
             self.log_stage_start("DATA_IMPORT", File=self.input_path)
             
             t0 = time.time()
-            pca_model_path = os.path.join(os.path.dirname(__file__), '..', '..', 'modules', 'import_preprocess', 'pca_preprocessing_state.pkl')
+            pca_model_path = str(resource_path('app/modules/import_preprocess/pca_preprocessing_state.pkl'))
             current_map = Orthophotomap(path=self.input_path, output_path=self.output_path, pca_model_path=pca_model_path)
             t1 = time.time()
             load_elapsed = t1 - t0

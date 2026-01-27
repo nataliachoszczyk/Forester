@@ -1,8 +1,13 @@
 import os
+import sys
+import platform
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib
+import warnings
+warnings.filterwarnings('ignore')
+
 from app.modules.reporting.report_translations import get_text
 
 matplotlib.rcParams['font.family'] = 'DejaVu Sans'
@@ -14,9 +19,13 @@ class ChartGenerator:
     def __init__(self, output_folder: str, language: str = "PL"):
         self.output_folder = output_folder
         self.language = language
+        self.is_windows = platform.system() == 'Windows'
     
     def generate_crown_size_histogram(self, tree_metrics: pd.DataFrame) -> str:
         """Generate crown size histogram and save as PNG."""
+        if not self.is_windows:
+            return None
+            
         try:
             matplotlib.use('Agg')
             fig, ax = plt.subplots(figsize=(6, 4))
@@ -40,6 +49,9 @@ class ChartGenerator:
 
     def generate_ndvi_histogram(self, tree_metrics: pd.DataFrame) -> str:
         """Generate NDVI histogram and save as PNG."""
+        if not self.is_windows:
+            return None
+            
         try:
             matplotlib.use('Agg')
             fig, ax = plt.subplots(figsize=(6, 4))
@@ -64,6 +76,9 @@ class ChartGenerator:
     def generate_density_heatmap(self, tree_metrics: pd.DataFrame, rgb_image: np.ndarray,
                                   metadata: list, tile_size: int, overlap: float) -> str:
         """Generate density heatmap and save as PNG."""
+        if not self.is_windows:
+            return None
+            
         try:
             matplotlib.use('Agg')
             img_h, img_w = rgb_image.shape[:2]
