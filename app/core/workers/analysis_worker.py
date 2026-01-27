@@ -6,6 +6,7 @@ import time
 from PySide6.QtCore import Signal
 from PySide6.QtGui import QImage, QPixmap
 from app.core.workers.base_worker import BaseWorker
+from app.core.path_config import resource_path
 from app.core.config import TILE_SIZE, TILE_OVERLAP, IOU_THRESHOLD
 from app.modules.model.model_pt import Predictor
 from app.modules.aggregate.aggregate import Analysis
@@ -36,7 +37,7 @@ class AnalysisWorker(BaseWorker):
             
             model_start = time.time()
             logger.info("[STAGE] MODEL_PREDICTION starting...")
-            model_path = os.path.join(os.path.dirname(__file__), '..', '..', 'modules', 'model', 'model.pt')
+            model_path = str(resource_path('app/modules/model/model.pt'))
             predictor = Predictor(model_path, output_dir=prediction_output_dir)
             predictor.load_model()
             predictor.predict(ortho_output_dir)

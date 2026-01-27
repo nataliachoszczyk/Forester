@@ -3,6 +3,8 @@
 import csv
 import logging
 import time
+import sys
+import os
 from PySide6.QtCore import Signal
 from app.core.workers.base_worker import BaseWorker
 from app.modules.reporting import ReportGenerator
