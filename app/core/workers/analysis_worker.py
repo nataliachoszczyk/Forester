@@ -6,7 +6,7 @@ import time
 from PySide6.QtCore import Signal
 from PySide6.QtGui import QImage, QPixmap
 from app.core.workers.base_worker import BaseWorker
-from app.core.resource_path_config import resource_path
+from app.core.path_config import resource_path
 from app.core.config import TILE_SIZE, TILE_OVERLAP, IOU_THRESHOLD
 from app.modules.model.model_pt import Predictor
 from app.modules.aggregate.aggregate import Analysis

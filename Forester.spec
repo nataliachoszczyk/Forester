@@ -4,6 +4,7 @@ PyInstaller spec file for Forester application.
 """
 
 import sys
+sys.setrecursionlimit(10000)
 import platform
 from PyInstaller.utils.hooks import collect_submodules, collect_data_files
 from PyInstaller.building.build_main import Analysis, PYZ, EXE
@@ -69,3 +70,10 @@ exe = EXE(
     icon=icon_path,
     onefile=True
 )
+if platform.system() == "Darwin":
+    app = BUNDLE(
+        exe,
+        name="Forester.app",
+        #icon=icon_path,
+        bundle_identifier="com.mateuszdeptuch.forester",
+    )

@@ -5,7 +5,7 @@ import time
 import os
 from PySide6.QtCore import Signal
 from app.core.workers.base_worker import BaseWorker
-from app.core.resource_path_config import resource_path
+from app.core.path_config import resource_path
 from app.modules.import_preprocess.orthophotomap import Orthophotomap
 
 logger = logging.getLogger(__name__)

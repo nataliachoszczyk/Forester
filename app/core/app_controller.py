@@ -333,9 +333,7 @@ class AppController:
         self.loading_screen = LoadingScreen(parent=self.main_window, message=loading_msg)
         self.loading_screen.show()
         
-        QTimer.singleShot(100, lambda: self._start_report_generation(pixmap_input, pixmap_labeled, 
-                                                                      pixmap_ndvi_plain, pixmap_rgb_no_bg, 
-                                                                      pixmap_ndvi_labeled, pixmap_ndvi_no_bg, language))
+        QTimer.singleShot(100, lambda: self._start_report_generation(language))
     
     def _start_report_generation(self, language):
         outputs_all_dir = os.path.join(self.output_dir, "outputs_all")
